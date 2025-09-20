@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<div class="home-container">
+  <h1>Chào mừng đến với hệ thống quản lý Sản phẩm & Nhà cung cấp</h1>
+  <form method="GET" action="/products" class="search-form">
+    <input type="text" name="search" placeholder="Tìm kiếm sản phẩm theo tên...">
+    <button type="submit">Tìm kiếm</button>
+  </form>
+  <div class="menu-suppliers">
+    <h3>Chọn sản phẩm theo nhà cung cấp</h3>
+    <ul>
+      <% /* Giả sử có biến suppliers truyền vào, nếu không sẽ bổ sung sau */ %>
+      <% if (typeof suppliers !== 'undefined') { suppliers.forEach(s => { %>
+        <li><a href="/products?supplier=<%= s._id %>"><%= s.name %></a></li>
+      <% }) } %>
+    </ul>
+  </div>
+</div>
+<%- include('partials/footer') %>
